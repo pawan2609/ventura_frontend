@@ -1,5 +1,7 @@
 import { useNavigate } from 'react-router-dom';
 import { ipoData } from '../data/ipoData';
+
+import { ChevronRight } from 'lucide-react';
 import './IPOList.scss';
 
 const IPOList = () => {
@@ -7,6 +9,15 @@ const IPOList = () => {
 
   return (
     <div className="ipo-list-container">
+        <div className="breadcrumb">
+
+        <span className="breadcrumb-item">Home</span>
+
+        <ChevronRight size={16} />
+
+        <span className="breadcrumb-item active">Market watch</span>
+
+      </div>
       <div className="ipo-list">
         <div className="ipo-list-header">
           <div className="header-item">Company / Issue date</div>

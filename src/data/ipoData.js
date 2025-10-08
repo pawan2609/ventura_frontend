@@ -17,6 +17,7 @@ export const ipoData = [
     issueDates: "12 Dec - 15 Dec 22",
     listedOn: "15 Dec 22",
     listedPrice: "₹150",
+    logoUrl: "/images/go_first.jpeg",
     listingGains: "₹10",
     listingGainsPercentage: "10.0%",
     about:
@@ -47,6 +48,7 @@ export const ipoData = [
     minQuantity: "150 shares",
     issueDates: "12 Dec - 15 Dec 22",
     listedOn: "15 Dec 22",
+    logoUrl: "/images/bajaj.png",
     listedPrice: "₹150",
     listingGains: "₹10",
     listingGainsPercentage: "10.0%",
@@ -83,6 +85,7 @@ export const ipoData = [
     issueDates: "12 Dec - 15 Dec 22",
     listedOn: "15 Dec 22",
     listedPrice: "₹150",
+    logoUrl: "/images/oyo.jpeg",
     listingGains: "₹10",
     listingGainsPercentage: "10.0%",
     about:
