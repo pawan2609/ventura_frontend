@@ -1,3 +1,4 @@
+import { useState } from 'react';
 import { useParams, useNavigate } from 'react-router-dom';
 import { ChevronLeft, ChevronRight, Download } from 'lucide-react';
 import { ipoData } from '../data/ipoData';
@@ -7,7 +8,7 @@ const IPODetails = () => {
   const { id } = useParams();
   const navigate = useNavigate();
   const ipo = ipoData.find((item) => item.id === id);
-
+const [isExpanded, setIsExpanded] = useState(false);
   if (!ipo) {
     return <div>IPO not found</div>;
   }
@@ -50,7 +51,9 @@ const IPODetails = () => {
       <div className="content-wrapper">
         <section className="ipo-details-section">
           <h2 className="section-title">IPO details</h2>
+          <div className="details-grid-wrapper">
           <div className="details-grid">
+            
             <div className="detail-item">
               <div className="detail-label">Issue size</div>
               <div className="detail-value">
@@ -90,6 +93,7 @@ const IPODetails = () => {
                 <span className="gains-negative">({ipo.listingGainsPercentage})</span>
               </div>
             </div>
+          </div>
           </div>
         </section>
 
@@ -162,7 +166,17 @@ const IPODetails = () => {
 
         <section className="about-section">
           <h2 className="section-title">About the company</h2>
-          <p className="about-text">{ipo.about}</p>
+           <div className={`about-text-wrapper ${isExpanded ? 'expanded' : ''}`}>
+
+            <p className="about-text">{ipo.about}</p>
+
+          </div>
+
+          <button className="read-more-button" onClick={() => setIsExpanded(!isExpanded)}>
+
+            {isExpanded ? 'Read less' : 'Read more'}
+
+          </button>
         </section>
       </div>
     </div>
