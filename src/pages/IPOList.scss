@@ -1,0 +1,184 @@
+.ipo-list-container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 48px 24px;
+}
+
+.ipo-list {
+  background: #ffffff;
+  border-radius: 8px;
+  overflow: hidden;
+}
+
+.ipo-list-header {
+  display: grid;
+  grid-template-columns: 2fr 1.2fr 1fr 1.5fr;
+  padding: 16px 24px;
+  background: #ffffff;
+  border-bottom: 1px solid #f0f0f0;
+
+  .header-item {
+    font-size: 13px;
+    font-weight: 400;
+    color: #858585;
+    letter-spacing: 0.01em;
+  }
+}
+
+.ipo-list-body {
+  background: #ffffff;
+}
+
+.ipo-row {
+  display: grid;
+  grid-template-columns: 2fr 1.2fr 1fr 1.5fr;
+  padding: 20px 24px;
+  border-bottom: 1px solid #f0f0f0;
+  cursor: pointer;
+  transition: background 0.2s ease;
+  align-items: center;
+
+  &:hover {
+    background: #fafafa;
+  }
+
+  &:last-child {
+    border-bottom: none;
+  }
+}
+
+.ipo-company {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.company-logo {
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  overflow: hidden;
+  flex-shrink: 0;
+
+  img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+}
+
+.logo-placeholder {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #ff5757;
+  color: #ffffff;
+  font-size: 16px;
+  font-weight: 600;
+}
+
+.company-info {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.company-name {
+  font-size: 16px;
+  font-weight: 600;
+  color: #1a1a1a;
+  line-height: 1.4;
+}
+
+.issue-date {
+  font-size: 13px;
+  font-weight: 400;
+  color: #858585;
+  line-height: 1.4;
+}
+
+.ipo-issue-size,
+.ipo-price-range {
+  font-size: 16px;
+  font-weight: 600;
+  color: #1a1a1a;
+}
+
+.ipo-min-invest {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.min-invest-amount {
+  font-size: 16px;
+  font-weight: 600;
+  color: #1a1a1a;
+}
+
+.lot-size {
+  font-size: 13px;
+  font-weight: 400;
+  color: #858585;
+}
+
+@media (max-width: 768px) {
+  .ipo-list-container {
+    padding: 24px 16px;
+  }
+
+  .ipo-list-header {
+    display: none;
+  }
+
+  .ipo-row {
+    grid-template-columns: 1fr;
+    gap: 16px;
+    padding: 16px;
+  }
+
+  .ipo-company {
+    grid-column: 1;
+  }
+
+  .ipo-issue-size,
+  .ipo-price-range,
+  .ipo-min-invest {
+    display: grid;
+    grid-template-columns: 120px 1fr;
+    gap: 8px;
+    align-items: center;
+
+    &::before {
+      content: attr(data-label);
+      font-size: 13px;
+      color: #858585;
+      font-weight: 400;
+    }
+  }
+
+  .ipo-issue-size::before {
+    content: 'Issue size';
+  }
+
+  .ipo-price-range::before {
+    content: 'Price range';
+  }
+
+  .ipo-min-invest::before {
+    content: 'Min Invest/qty';
+  }
+
+  .ipo-min-invest {
+    display: flex;
+    flex-direction: row;
+    gap: 4px;
+
+    &::before {
+      width: 120px;
+      flex-shrink: 0;
+    }
+  }
+}
